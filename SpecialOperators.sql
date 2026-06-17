@@ -1,0 +1,20 @@
+#special operators
+use mits;
+select emp_name from emp where emp_name like '%a';
+select *,emp_name from emp where salary between 50000 and 100000;
+select *from emp where salary>25000 and dept_id in (10,60,70,80);
+select *from emp where manager_id is null;
+select dept_name, location from department where dept_id in (20,40,60,80);
+select*from emp where gender='F' and dept_id=20 and year(hire_date) between 2026 and 2028;
+select*from emp where dept_id in (10,20) and salary<60000 and emp_name like '_____';
+select*from emp where emp_name like '%a' and month(hire_date) between 01 and 09;
+select emp_name,salary,month(hire_date) as month,week(hire_date) as week,day(hire_date) as day from emp;
+select year(current_date())-year(hire_date) as experiance from emp where salary>65000;
+select *,year(curdate())-2022 as experiance from emp where salary>65000;
+select*from emp where dept_id in (10,20,70,80,90) and emp_name like '___%a_';
+select emp_name from emp where emp_name like 'a%' or 'e%' or 'i%' or 'o%'or 'u%';
+select emp_name from emp where emp_name like '%a' and emp_name not like 'a%' or 'e%' or 'i%' or 'o%'or 'u%';
+select emp_name from emp where emp_name like 'a%' or emp_name like 'e%' or emp_name like 'i%' or emp_name like 'o%' or emp_name like 'u%';
+select*from emp where dept_id in (10,20,30) and manager_id is null and month(hire_date)=07;
+select emp_name,hire_date from emp where month(hire_date) in (01,03,07,08,10);
+select*from emp where manager_id in (105,106) and year(hire_date) in (2021,2023,2026) and commission is not null;
